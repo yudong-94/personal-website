@@ -1,0 +1,31 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>When people aged 65+ outnumber children</title>
+<style>*{box-sizing:border-box}body{margin:0;color:#173b3c;font:15px/1.45 Arial}main{background:white;padding:clamp(14px,3vw,32px);max-width:1100px;margin:auto}h2{margin:0 0 4px;font: bold 22px Georgia}#plot{height:380px}footer{font-size:13px;color:#526566;border-top:1px solid #ddd;padding-top:13px}a{color:#006960}summary{cursor:pointer;font-weight:bold;margin:12px 0}details{font-size:14px}</style>
+<main><h2>When people aged 65+ outnumber children</h2>
+Cumulative number of countries and areas where people aged 65+ first outnumbered children under 15.
+<div id=plot>6 by 2000 · 44 by 2025 · 69 projected by 2050</div>
+<footer>The dataset behind this chart lists 69 countries and areas through 2050. <a href="https://www.voronoiapp.com/demographics/People-Over-65-Now-Outnumber-Children-in-44-Countries-9605" target="_blank" rel=noopener>Voronoi</a> reports 72 of 161. Counts follow the dataset’s UN timeline, which places China in 2026. National figures put it in late 2025.</footer>
+<details><summary>Explore first crossover years</summary></details></main>
+<script src="https://cdn.plot.ly/plotly-3.1.0.min.js"></script><script>
+const groups={"1992": ["Italy"], "1997": ["Japan", "Spain"], "1998": ["Greece"], "1999": ["Bulgaria", "Germany"], "2001": ["Portugal", "Serbia"], "2002": ["Croatia"], "2003": ["Latvia"], "2004": ["Estonia", "Slovenia"], "2005": ["Austria", "Belgium", "Ukraine"], "2006": ["Hungary", "Lithuania", "Sweden", "Switzerland"], "2007": ["Czechia"], "2009": ["China, Hong Kong SAR", "Finland"], "2010": ["Romania"], "2011": ["Bosnia and Herzegovina"], "2012": ["Denmark"], "2014": ["France", "Netherlands", "Puerto Rico"], "2015": ["Poland"], "2016": ["Canada", "Republic of Korea"], "2017": ["China, Taiwan Province of China", "United Kingdom"], "2018": ["Slovakia"], "2020": ["Norway"], "2021": ["Singapore"], "2022": ["Cuba"], "2023": ["Belarus", "North Macedonia"], "2024": ["Albania", "Thailand", "United States of America"], "2025": ["Australia", "Russian Federation"], "2026": ["China", "Mauritius", "New Zealand"], "2028": ["Chile", "Cyprus", "Ireland", "Uruguay"], "2029": ["Republic of Moldova"], "2030": ["Armenia"], "2031": ["Costa Rica", "Trinidad and Tobago"], "2032": ["Georgia"], "2035": ["Dem. People's Republic of Korea"], "2037": ["Brazil"], "2038": ["Kosovo (under UNSC res. 1244)"], "2039": ["T\u00fcrkiye"], "2040": ["Colombia"], "2041": ["Argentina", "Iran (Islamic Republic of)", "Jamaica"], "2042": ["Tunisia"], "2044": ["Sri Lanka"], "2045": ["Viet Nam"], "2047": ["Azerbaijan"], "2049": ["Malaysia"]}, years=Array.from({length:59},(_,i)=>1992+i),plot=document.querySelector('#plot'),main=document.querySelector('main')
+let n=0
+const totals=years.map(y=>n+=(groups[y]||[]).length)
+for(const [y,names] of Object.entries(groups))document.querySelector('details').insertAdjacentHTML('beforeend','<div><b>'+y+'</b> · '+names.join(', ')+'</div>')
+const teal='#00766c',orange='#b34b21',ink='#173b3c'
+function render(){
+const mobile=plot.clientWidth<560
+function trace(a,b,color){
+let x=years.slice(a,b)
+return {x,y:totals.slice(a,b),mode:'lines',line:{shape:'hv',width:3,color,dash:a?'6px,2px':'solid',simplify:false},text:x.map(y=>(groups[y]||['No new crossings']).join('<br>')),hovertemplate:'<b>%{x} · %{y} total</b><br>%{text}<extra></extra>'}}
+function label(x,y,text,color,xanchor='center',size=14){return {x,y,text,font:{size,color},xanchor,showarrow:false,align:xanchor==='center'?'center':xanchor}}
+const ticks=mobile?[1992,2010,2025,2050]:[1992,2000,2010,2020,2025,2035,2050]
+Plotly.react(plot,[trace(0,34,teal),trace(33,59,orange)],{
+margin:{t:16,l:29,r:14,b:36},showlegend:false,hovermode:'closest',hoverlabel:{bgcolor:ink,font:{color:'white',size:12}},font:{family:'Arial',color:'#486163'},
+xaxis:{range:[1991,2052],tickvals:ticks,fixedrange:true,showgrid:false},
+yaxis:{range:[-2,82],tickvals:[0,20,40,60,80],gridcolor:'#e6eceb',zeroline:false,fixedrange:true},
+shapes:[{type:'rect',x0:2025,x1:2052,y0:0,y1:82,fillcolor:'#fff5eb',line:{width:0},layer:'below'}],
+annotations:[label(2024,49,'<b>44</b>',teal,'right',21),label(2050,75,'<b>69</b>',orange,'right',21),label(2039,10,'<b>Projected</b>',orange,'center',13),label(1999,11,'<b>6</b>',teal,'right',17),
+label(1992,69,'Italy crossed first in 1992.<br>Japan and Spain followed<br>in 1997.',ink,'left',mobile?11:14),
+...mobile?[]:[label(2028,42,'China · 2026',orange,'left')]]},{displayModeBar:false,scrollZoom:false})}
+plot.innerHTML='';render();window.onresize=render
+new ResizeObserver(()=>parent.postMessage({type:'age-viz-height',height:Math.ceil(main.getBoundingClientRect().height)},'*')).observe(main)
+</script></html>

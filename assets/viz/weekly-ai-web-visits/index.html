@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Annual web visits to AI tools</title>
+<style>
+body{margin:0;background:white;color:#172d39;font:15px Arial}main{padding:clamp(15px,3.5vw,34px);max-width:960px;margin:auto}h2{margin:0 0 8px;font-size:23px;letter-spacing:-.6px}p,footer{color:#52636c;line-height:1.5;margin:0}section{display:flex;gap:10px 24px;flex-wrap:wrap;margin:20px 0 10px;font-size:13px}span:before{content:'';display:inline-block;border:2px solid #415566;border-radius:50%;width:8px;height:8px;margin-right:7px;vertical-align:-1px}span+span:before{background:#415566}footer{border-top:1px solid #dae1df;padding-top:14px;font-size:13px}a{color:#006c62}#plot{min-height:300px}@media(max-width:520px){section{font-size:12px;gap:9px}h2{font-size:20px}}
+</style>
+<main><h2>Annual web visits, in billions</h2><p>AI tools ranked 2–6 in the year ending October 2026</p>
+<section><span>Nov 2024 – Oct 2025</span><span>Nov 2025 – Oct 2026</span></section>
+<div id="plot">Gemini grew from 2.58B to 11.68B visits and Claude from 1.17B to 7.09B.</div>
+<footer>ChatGPT held first place with 51.55B visits, up from 37.65B. Visits can include repeat visitors.<br>Source: <a target="_blank" rel="noopener" href="https://www.voronoiapp.com/technology/Charted-AI-Tools-Drew-14419B-Web-Visits-and-the-Top-10-Took-664-9609">Voronoi</a> · Growth rates as reported, before rounding visit totals.</footer></main>
+<script src="https://cdn.plot.ly/plotly-3.1.0.min.js"></script><script>
+const rows=[["2", "Gemini", 2.58, 11.68, "353.4%"], ["3", "Canva", 9.39, 9.5, "1.2%"], ["4", "Claude", 1.17, 7.09, "508.0%"], ["5", "Google Translate", 5.15, 3.81, "-26.0%"], ["6", "DeepSeek", 2.11, 2.96, "40.6%"]], el=document.querySelector('#plot'),main=document.querySelector('main')
+let width=0
+function draw(){
+const w=el.clientWidth;if(width===w)return;width=w
+const small=w<690,L=small?7:156,R=small?11:178,ann=[],traces=[],shapes=[]
+function label(x,y,text,color,anchor,size){ann.push({xref:'paper',x,y,text,font:{color,size},xanchor:anchor,showarrow:false,borderpad:0})}
+rows.forEach(([rank,name,a,b,g],i)=>{
+const c=i===0||i===2?'#00796b':'#627789', y=4-i,t=small?y+.33:y
+label(small?0:-149/(w-L-R),t,'<b>'+name+'</b>',c,'left',small?13:15)
+label(small?1:1+171/(w-L-R),t,a.toFixed(2)+' → '+b.toFixed(2)+'  <b>'+(g.startsWith('-')?'':'+')+g+'</b>',c,'right',small?12:14)
+shapes.push({type:'line',x0:0,x1:12,y0:y,y1:y,line:{color:'#e6ebe9',width:1},layer:'below'})
+traces.push({type:'scatter',mode:'lines+markers',x:[a,b],y:[y,y],line:{color:c,width:4},marker:{color:['white',c],size:small?10:13,line:{color:c,width:2}},hovertemplate:'<b>%{x:.2f}B visits</b><br>'+name+' · %{text}<extra></extra>',text:['2024–25','2025–26']})
+})
+Plotly.react(el,traces,{height:small?375:315,margin:{l:L,r:R,t:7,b:35},font:{family:'Arial',color:'#52636c'},showlegend:false,annotations:ann,shapes,xaxis:{range:[0,12],fixedrange:true,dtick:3,ticksuffix:'B',zeroline:false,gridcolor:'#e6ebe9',side:'bottom'},yaxis:{range:[-.42,small?4.62:4.45],visible:false,fixedrange:true},hovermode:'closest',hoverlabel:{bgcolor:'#172d39',font:{color:'white'}}},{displayModeBar:false})
+}
+el.textContent='';draw();new ResizeObserver(()=>{draw();if(parent!==window)parent.postMessage({type:'ai-visits-height',height:main.offsetHeight},'*')}).observe(main)
+</script></html>
