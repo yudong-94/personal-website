@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meta’s Muse climbed 40 places in two months</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#162c40;font:15px/1.45 Arial,sans-serif;background:#fff}main{max-width:1040px;margin:auto;padding:30px 4%}header{display:flex;justify-content:space-between;color:#496478;font:bold 11px Arial;letter-spacing:1.5px;border-top:3px solid #162c40;padding-top:12px}h1{font: bold clamp(30px,4.3vw,48px)/1.05 Georgia;letter-spacing:-.04em;margin:20px 0 10px}strong{color:#c4480b}p{margin:0;color:#475f71}#plot{height:532px;margin:14px 0 6px}footer{border-top:1px solid #d3dde2;padding-top:12px;font-size:12px;color:#526979}a{color:inherit}#status{font-size:13px;min-height:26px;font-weight:bold}
+@media(max-width:620px){main{padding:18px 10px}header{font-size:9px;letter-spacing:1px}p{font-size:14px}#plot{height:465px}#status{font-size:11px}}
+</style>
+<main><header><span>AI TOOLS &nbsp; / &nbsp; GLOBAL WEB VISITS</span><span>JUL – NOV 2026</span></header>
+<h1>Meta’s Muse climbed <strong>40 places</strong> in two months</h1>
+<p>The top ten held steady from July through September. Muse debuted at #45 in September, reached #9 in October and took #5 in November.</p>
+<div id="plot" role="img" aria-label="Monthly web traffic ranks. ChatGPT remained first. Claude overtook Gemini for second in November. Muse rose from 45th to fifth."></div>
+<div id="status" aria-live="polite"></div>
+<footer>Below the dashed line, spacing is compressed. Grok fell to #11 in October and stayed outside the top ten in November. Its exact November rank was unavailable.<br>Source: <a href="https://onelittleweb.com/data-studies/meta-muse-statistics/" target="_blank" rel="noopener">OneLittleWeb · Meta Muse Statistics</a> &nbsp; · &nbsp; Worldwide monthly website visits, excluding app usage.</footer></main>
+<script src="https://cdn.plot.ly/plotly-3.1.0.min.js"></script><script>
+const csv=`
+tool,month,rank
+ChatGPT,2026-07,1
+Gemini,2026-07,2
+Claude,2026-07,3
+Canva,2026-07,4
+Google Translate,2026-07,5
+DeepSeek,2026-07,6
+Character AI,2026-07,7
+JanitorAI,2026-07,8
+Grok,2026-07,9
+Notion,2026-07,10
+ChatGPT,2026-08,1
+Gemini,2026-08,2
+Claude,2026-08,3
+Canva,2026-08,4
+Google Translate,2026-08,5
+DeepSeek,2026-08,6
+Character AI,2026-08,7
+JanitorAI,2026-08,8
+Grok,2026-08,9
+Notion,2026-08,10
+ChatGPT,2026-09,1
+Gemini,2026-09,2
+Claude,2026-09,3
+Canva,2026-09,4
+Google Translate,2026-09,5
+DeepSeek,2026-09,6
+Character AI,2026-09,7
+JanitorAI,2026-09,8
+Grok,2026-09,9
+Notion,2026-09,10
+PolyBuzz,2026-09,18
+Muse (Meta),2026-09,45
+ChatGPT,2026-10,1
+Gemini,2026-10,2
+Claude,2026-10,3
+Canva,2026-10,4
+Google Translate,2026-10,5
+DeepSeek,2026-10,6
+Character AI,2026-10,7
+JanitorAI,2026-10,8
+Muse (Meta),2026-10,9
+PolyBuzz,2026-10,10
+Grok,2026-10,11
+ChatGPT,2026-11,1
+Claude,2026-11,2
+Gemini,2026-11,3
+Canva,2026-11,4
+Muse (Meta),2026-11,5
+Google Translate,2026-11,6
+DeepSeek,2026-11,7
+Character AI,2026-11,8
+JanitorAI,2026-11,9
+PolyBuzz,2026-11,10
+Grok,2026-11,
+`,data={},months=['Jul','Aug','Sep','Oct','Nov'],plot=document.querySelector('#plot'),statusBox=document.querySelector('#status'),muse='Muse (Meta)',orange='#e55a13',ink='#203e56';
+for(const line of csv.trim().split('\n').slice(1)){
+ const [name,date,r]=line.split(',');
+ (data[name]??=Array(5).fill(null))[+date.slice(5)-7]=r?+r:'Out'
+}
+const names=Object.keys(data),pos=r=>({11:11.4,18:12.45,45:13.5}[r]||r);
+function draw(){
+const w=plot.clientWidth,small=w<620,margin=small?Math.min(94,w*.295):151,size=small?10:14,notes=[],traces=[];
+function label(x,y,text,xanchor='center',shift=0,color=ink,s=size){
+ notes.push({x,y,text:'<b>'+text+'</b>',showarrow:false,xanchor,xshift:shift,font:{size:s,color,family:'Arial'},borderpad:0})
+}
+months.forEach((m,i)=>label(i,.02,m,'center',0,'#577084',size));
+for(const name of names){
+ const ranks=data[name],hot=name===muse,c=hot?orange:'#b4c5d1',x=[],y=[],xs=[],ys=[],txt=[];
+ ranks.forEach((r,i)=>{
+ if(!Number.isInteger(r))return;
+ if(i&&Number.isInteger(ranks[i-1]))for(let k=1;k<40;k++){
+ const t=k/40;x.push(i-1+t);y.push(pos(ranks[i-1])+(pos(r)-pos(ranks[i-1]))*t*t*(3-2*t))}
+ x.push(i);y.push(pos(r));xs.push(i);ys.push(pos(r));txt.push(r+'');
+ if(i===0||r>10&&i===2)label(i,pos(r),name,'right',small?-12:-19,hot?'#bd4108':ink);
+ if(i===4)label(i,r,name,'left',small?12:19,hot?'#bd4108':ink);
+ });
+ traces.push({type:'scatter',mode:'lines',x,y,line:{color:c,width:hot?6:3,simplify:false},hoverinfo:'skip',name},
+ {type:'scatter',mode:'markers+text',x:xs,y:ys,text:txt,textposition:'middle center',textfont:{size:small?10:13,color:hot?'white':ink},cliponaxis:false,marker:{size:(small?18:25)+(hot?3:0),color:hot?orange:'white',line:{width:1.6,color:c}},name,hoverinfo:'none'})
+}
+label(3,11.4,'Grok','left',small?12:19);
+label(0,10.7,'TOP 10','right',-6,'#64798b',10);
+const reset=()=>statusBox.textContent='Hover or tap a rank to follow a tool.';
+reset();
+Plotly.newPlot(plot,traces,{margin:{l:margin,r:margin,t:0,b:0},showlegend:false,hovermode:'closest',hoverdistance:6,xaxis:{range:[-.01,4.01],visible:false,fixedrange:true},yaxis:{range:[14.1,-.55],visible:false,fixedrange:true},annotations:notes,shapes:[{type:'line',xref:'paper',x0:0,x1:1,y0:10.7,y1:10.7,layer:'below',line:{dash:'dot',color:'#8296a6',width:1.5}}]}, {displayModeBar:false}).then(()=>{
+function focus(e){const name=e.points[0].data.name;
+statusBox.textContent=name+'   ·   '+data[name].map((r,i)=>r?months[i]+' '+(r==='Out'?'out':'#'+r):'').filter(Boolean).join('   /   ');
+Plotly.restyle(plot,{opacity:traces.map(t=>t.name===name?1:.32),'line.color':traces.map(t=>t.name===muse?orange:t.name===name?ink:'#b4c5d1')})}
+plot.on('plotly_hover',focus);plot.on('plotly_click',focus);
+plot.on('plotly_unhover',()=>{reset();Plotly.restyle(plot,{opacity:1,'line.color':traces.map(t=>t.name===muse?orange:'#b4c5d1')})})
+})
+}
+draw();let timer;window.onresize=()=>{clearTimeout(timer);timer=setTimeout(draw,120)}
+new ResizeObserver(([entry])=>parent.postMessage({type:'muse-height',height:Math.ceil(entry.target.getBoundingClientRect().height)},'*')).observe(document.querySelector('main'));
+</script></html>

@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Language model launches by company</title>
+<style>
+body{margin:0;font:14px/1.45 Arial;color:#172939}main{background:white;padding:22px 25px 17px}h2{font-size:20px;letter-spacing:-.5px;margin:0 0 3px}p{color:#50606d;margin:0 0 8px}footer{font-size:12px;color:#56636d;padding-top:11px;border-top:1px solid #ddd}a{color:inherit}#chart{width:100%}@media(max-width:600px){main{padding:14px 10px}h2{font-size:17px}p{font-size:13px}}
+</style><main>
+<h2>Language model launches by company</h2>
+<p>Each dot marks a launch day. Hover or tap for models and time since the previous launch.</p>
+<div id="chart" role="img" aria-label="103 company launch days from November 2022 through December 2026. The four companies recorded 8 in 2023, 18 in 2024, 32 in 2025 and 44 through December 14, 2026."></div>
+<footer>Selected releases through Dec 14, 2026, including previews and updates. Coverage varies by company. Closely spaced dots are staggered vertically.<br>
+Sources &nbsp; <a href="https://developers.openai.com/api/docs/changelog">OpenAI</a> · <a href="https://platform.claude.com/docs/en/release-notes/overview">Anthropic</a> · <a href="https://ai.google.dev/gemini-api/docs/changelog">Google</a> · <a href="https://api-docs.deepseek.com/updates/">DeepSeek</a></footer></main>
+<script src="https://cdn.plot.ly/plotly-3.1.0.min.js"></script>
+<script>
+const data=[["2022-11-30", "OpenAI", "ChatGPT (GPT-3.5)", ""], ["2023-03-01", "OpenAI", "GPT-3.5 Turbo", "91"], ["2023-03-14", "Anthropic", "Claude 1 | Claude Instant", ""], ["2023-03-14", "OpenAI", "GPT-4", "13"], ["2023-07-11", "Anthropic", "Claude 2", "119"], ["2023-08-09", "Anthropic", "Claude Instant 1.2", "29"], ["2023-11-06", "OpenAI", "GPT-4 Turbo Preview", "237"], ["2023-11-21", "Anthropic", "Claude 2.1", "104"], ["2023-12-06", "Google", "Gemini 1.0 Nano | Gemini 1.0 Pro", ""], ["2024-02-08", "Google", "Gemini 1.0 Ultra", "64"], ["2024-02-15", "Google", "Gemini 1.5 Pro", "7"], ["2024-03-04", "Anthropic", "Claude Opus 3 | Claude Sonnet 3", "104"], ["2024-03-13", "Anthropic", "Claude Haiku 3", "9"], ["2024-05-06", "DeepSeek", "DeepSeek V2", ""], ["2024-05-13", "OpenAI", "GPT-4o", "189"], ["2024-05-14", "Google", "Gemini 1.5 Flash", "89"], ["2024-06-20", "Anthropic", "Claude Sonnet 3.5", "99"], ["2024-07-18", "OpenAI", "GPT-4o mini", "66"], ["2024-09-05", "DeepSeek", "DeepSeek V2.5", "122"], ["2024-09-12", "OpenAI", "o1-mini | o1-preview", "56"], ["2024-10-22", "Anthropic", "Claude Sonnet 3.5 v2", "124"], ["2024-11-04", "Anthropic", "Claude Haiku 3.5", "13"], ["2024-11-20", "DeepSeek", "DeepSeek R1 Lite Preview", "76"], ["2024-12-05", "OpenAI", "o1", "84"], ["2024-12-10", "DeepSeek", "DeepSeek V2.5 1210", "20"], ["2024-12-11", "Google", "Gemini 2.0 Flash Experimental", "211"], ["2024-12-26", "DeepSeek", "DeepSeek V3", "16"], ["2025-01-20", "DeepSeek", "DeepSeek R1", "25"], ["2025-01-31", "OpenAI", "o3-mini", "57"], ["2025-02-05", "Google", "Gemini 2.0 Flash-Lite Preview | Gemini 2.0 Pro Experimental", "56"], ["2025-02-24", "Anthropic", "Claude Sonnet 3.7", "112"], ["2025-02-27", "OpenAI", "GPT-4.5 Preview", "27"], ["2025-03-24", "DeepSeek", "DeepSeek V3 0324", "63"], ["2025-03-25", "Google", "Gemini 2.5 Pro Experimental", "48"], ["2025-04-14", "OpenAI", "GPT-4.1 | GPT-4.1 mini | GPT-4.1 nano", "46"], ["2025-04-16", "OpenAI", "o3 | o4-mini", "2"], ["2025-04-17", "Google", "Gemini 2.5 Flash Preview", "23"], ["2025-05-22", "Anthropic", "Claude Opus 4 | Claude Sonnet 4", "87"], ["2025-05-28", "DeepSeek", "DeepSeek R1 0528", "65"], ["2025-06-10", "OpenAI", "o3-pro", "55"], ["2025-06-17", "Google", "Gemini 2.5 Flash-Lite Preview", "61"], ["2025-08-05", "Anthropic", "Claude Opus 4.1", "75"], ["2025-08-05", "OpenAI", "GPT OSS 120B | GPT OSS 20B", "56"], ["2025-08-07", "OpenAI", "GPT-5 | GPT-5 Mini | GPT-5 Nano | GPT-5 Pro", "2"], ["2025-08-21", "DeepSeek", "DeepSeek V3.1", "85"], ["2025-09-15", "OpenAI", "GPT-5-Codex", "39"], ["2025-09-22", "DeepSeek", "DeepSeek V3.1-Terminus", "32"], ["2025-09-29", "Anthropic", "Claude Sonnet 4.5", "55"], ["2025-09-29", "DeepSeek", "DeepSeek V3.2-Exp", "7"], ["2025-10-15", "Anthropic", "Claude Haiku 4.5", "16"], ["2025-11-12", "OpenAI", "GPT-5.1", "58"], ["2025-11-13", "OpenAI", "GPT-5.1 Codex | GPT-5.1 Codex mini", "1"], ["2025-11-18", "Google", "Gemini 3 Pro Preview", "154"], ["2025-11-19", "OpenAI", "GPT-5.1 Codex Max", "6"], ["2025-11-24", "Anthropic", "Claude Opus 4.5", "40"], ["2025-12-01", "DeepSeek", "DeepSeek V3.2 | DeepSeek V3.2 Speciale", "63"], ["2025-12-11", "OpenAI", "GPT-5.2 | GPT-5.2 Pro", "22"], ["2025-12-17", "Google", "Gemini 3 Flash Preview", "29"], ["2025-12-18", "OpenAI", "GPT-5.2 Codex", "7"], ["2026-02-05", "Anthropic", "Claude Opus 4.6", "73"], ["2026-02-05", "OpenAI", "GPT-5.3 Codex", "49"], ["2026-02-12", "OpenAI", "GPT-5.3 Codex Spark", "7"], ["2026-02-17", "Anthropic", "Claude Sonnet 4.6", "12"], ["2026-02-19", "Google", "Gemini 3.1 Pro Preview", "64"], ["2026-03-03", "Google", "Gemini 3.1 Flash-Lite Preview", "12"], ["2026-03-03", "OpenAI", "GPT-5.3 Instant", "19"], ["2026-03-05", "OpenAI", "GPT-5.4 | GPT-5.4 Pro", "2"], ["2026-03-17", "OpenAI", "GPT-5.4 mini | GPT-5.4 nano", "12"], ["2026-04-07", "Anthropic", "Claude Mythos Preview", "49"], ["2026-04-16", "Anthropic", "Claude Opus 4.7", "9"], ["2026-04-23", "OpenAI", "GPT-5.5 | GPT-5.5 Pro", "37"], ["2026-04-24", "DeepSeek", "DeepSeek V4 Flash | DeepSeek V4 Pro", "144"], ["2026-05-05", "OpenAI", "GPT-5.5 Instant", "12"], ["2026-05-19", "Google", "Gemini 3.5 Flash", "77"], ["2026-05-28", "Anthropic", "Claude Opus 4.8", "42"], ["2026-06-09", "Anthropic", "Claude Fable 5 | Claude Mythos 5", "12"], ["2026-06-30", "Anthropic", "Claude Sonnet 5", "21"], ["2026-07-09", "OpenAI", "GPT-5.6 Luna | GPT-5.6 Sol | GPT-5.6 Terra", "65"], ["2026-07-21", "Google", "Gemini 3.5 Flash-Lite | Gemini 3.6 Flash", "63"], ["2026-07-24", "Anthropic", "Claude Opus 5", "24"], ["2026-07-31", "DeepSeek", "DeepSeek V4 Flash 0731", "98"], ["2026-08-13", "DeepSeek", "DeepSeek V4 Pro 0813", "13"], ["2026-08-13", "Google", "Gemini 3.7 Flash", "23"], ["2026-08-21", "DeepSeek", "DeepSeek V4 Flash Vision Exp", "8"], ["2026-09-01", "Anthropic", "Claude Fable 5.1 | Claude Mythos 5.1", "39"], ["2026-09-02", "Google", "Gemini 3.8 Flash", "20"], ["2026-09-03", "OpenAI", "GPT-6 Astra", "56"], ["2026-09-10", "DeepSeek", "DeepSeek V4.1 Flash", "20"], ["2026-09-22", "Anthropic", "Claude Opus 5.5", "21"], ["2026-09-22", "OpenAI", "GPT-6 Luna | GPT-6 Sol", "19"], ["2026-09-28", "Anthropic", "Claude Sonnet 5.5", "6"], ["2026-09-29", "OpenAI", "GPT-6.1 Sol", "7"], ["2026-10-07", "Anthropic", "Claude Haiku 5.5", "9"], ["2026-10-13", "Google", "Gemini 4 Argon", "41"], ["2026-10-17", "DeepSeek", "DeepSeek V4.1 Flash 1017", "37"], ["2026-10-26", "OpenAI", "GPT-6.1 Terra", "27"], ["2026-11-09", "Anthropic", "Claude Fable 5.2 | Claude Mythos 5.2", "33"], ["2026-11-10", "Google", "Gemini 4 Carbon", "28"], ["2026-11-12", "Google", "Gemini 4 Hydrogen", "2"], ["2026-11-17", "OpenAI", "GPT-6.2 Astra | GPT-6.2 Sol", "22"], ["2026-11-18", "Google", "Gemini 4 Neon", "6"], ["2026-12-11", "OpenAI", "GPT-6.3 Astra", "24"], ["2026-12-14", "DeepSeek", "DeepSeek V4.1 Flash 1214", "58"]];
+const companies=['OpenAI','Anthropic','Google','DeepSeek'], colors=['#007962','#c05125','#2663be','#7444ad'];
+const labels=[
+{'2023-03-14':'GPT-4','2024-05-13':'GPT-4o','2024-09-12':'o1 preview','2025-08-07':'GPT-5','2026-09-03':'GPT-6 Astra'},
+{'2023-03-14':'Claude 1','2023-07-11':'Claude 2','2024-03-04':'Claude 3','2025-05-22':'Claude 4','2026-07-24':'Opus 5'},
+{'2023-12-06':'Gemini 1.0','2024-12-11':'2.0 Flash','2025-11-18':'3 Pro','2026-10-13':'4 Argon'},
+{'2024-05-06':'V2','2025-01-20':'R1','2025-12-01':'V3.2','2026-04-24':'V4','2026-09-10':'V4.1 Flash'}];
+const chart=document.querySelector('#chart'), day=d=>Date.parse(d)/86400000,start=day('2022-11-01'),end=day('2027-01-01');
+let width=0;
+async function draw(){
+ const w=chart.clientWidth;if(w===width)return;width=w;
+ const small=w<650, left=small?76:106, unit=(w-left-5)/(end-start), lane=small?114:95, radius=small?4:6;
+ const annotations=[],shapes=[],traces=[];
+ function label(x,y,text,size,color,extra={}){annotations.push({x,y,text,showarrow:false,font:{size,color},...extra})}
+ function line(x0,x1,y0,y1,color){shapes.push({type:'line',x0,x1,y0,y1,line:{color,width:1},layer:'below'})}
+ for(let yr=2023;yr<=2026;yr++){
+  const x=day(yr+'-01-01'),count=data.filter(r=>r[0].startsWith(yr)).length;
+  line(x,x,-4,4*lane,'#e1e6e7');
+  label(x+182,-33,'<b>'+yr+'</b>',small?12:15,'#213445');
+  label(x+182,-13,count+(small?' days':' launch days'),small?11:13,'#536374');
+ }
+ const base=45;
+ companies.forEach((co,i)=>{
+  const c=colors[i], y=(i+.5)*lane, rows=data.filter(r=>r[1]===co), placed=[],tips=[];
+  line(start,end,y,y,'#d5dedf');
+  label(start,y,'<b>'+co+'</b>',small?12:16,c,{xanchor:'right',xshift:-6});
+  let edge=-999;
+  rows.forEach(([d,org,names,gap])=>{
+   const x=day(d), px=(x-start)*unit;
+   let off=0,k=0;
+   while(placed.some(p=>Math.hypot((p.x-x)*unit,p.off-off)<radius*2+1)){
+     k++;off=Math.ceil(k/2)*(k%2?1:-1)*(radius*2+1)
+   }
+   placed.push({x,off});
+   tips.push('<b>'+new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})+'</b><br>'+names.split(' | ').join('<br>')+'<br>'+(gap?gap+' day'+(gap==='1'?'':'s')+' since prior launch':'First recorded launch'));
+   let t=labels[i][d];if(!t)return;
+   if(small&&['Claude 2','o1 preview','V3.2','3 Pro','V4'].includes(t))return;
+   if(small)t=t.replace('GPT-6 Astra','GPT-6').replace('V4.1 Flash','V4.1');
+   const half=t.length*(small?3.25:3.9)+4,center=Math.max(half,Math.min(px,(end-start)*unit-half));
+   if(center-half<edge)return;edge=center+half+3;
+   const yy=y-(small?36:31);
+   label(start+center/unit,yy,'<b>'+t+'</b>',small?10:12,c);
+   line(x,x,yy+10,y+off-radius,c);
+  });
+  traces.push({type:'scatter',mode:'markers',name:co,x:placed.map(p=>p.x),y:placed.map(p=>y+p.off),marker:{size:2*radius,color:c,line:{width:0.8,color:'white'}},text:tips,hovertemplate:'%{text}<extra></extra>'});
+ });
+ const axis={visible:false,fixedrange:true};
+ await Plotly.react(chart,traces,{width:w,height:lane*4+base+6,margin:{l:left,r:5,t:4,b:2},xaxis:{...axis,range:[start,end]},yaxis:{...axis,range:[4*lane,-base]},annotations,shapes,showlegend:false,hovermode:'closest',hoverdistance:14,hoverlabel:{bgcolor:'#172939',font:{color:'white',size:12},align:'left'},font:{family:'Arial'}},{displayModeBar:false,scrollZoom:false});
+}
+new ResizeObserver(()=>{draw();parent.postMessage({type:'llm-height',height:Math.ceil(document.querySelector('main').getBoundingClientRect().height)},'*')}).observe(document.querySelector('main'));
+</script></html>
