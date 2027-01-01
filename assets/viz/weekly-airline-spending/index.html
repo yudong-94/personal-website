@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Annual airfare spending by region</title>
+<style>body{margin:0;background:white;color:#172e43;font:15px/1.45 Arial}main{padding:clamp(10px,3vw,30px)}h2{margin:0;font-size:clamp(18px,2.5vw,23px)}#plot{height:clamp(370px,44vw,460px)}footer{padding-top:12px;border-top:1px solid #ddd;font-size:12px;color:#516271}a{color:inherit}</style>
+<main><h2>Annual airfare spending by region</h2>Average per household, in current dollars. The U.S. average fell to $160 in 2020.
+<div id="plot"></div>
+<footer>Source · <a href="https://www.bls.gov/opub/ted/2026/flying-for-thanksgiving-a-look-at-annual-household-spending-on-airline-fares.htm" target="_blank" rel="noopener">U.S. Bureau of Labor Statistics, Consumer Expenditure Surveys</a>. Spending includes all trips and is unadjusted for inflation.</footer></main>
+<script src="https://cdn.plot.ly/plotly-3.1.0.min.js"></script><script>
+const rows=[[2010,367,291,232,476,325],[2011,368,312,238,516,342],[2012,448,304,253,488,353],[2013,412,376,218,463,343],[2014,475,306,282,495,370],[2015,513,377,286,575,411],[2016,448,322,307,616,404],[2017,538,393,356,603,451],[2018,595,432,404,659,500],[2019,511,433,431,731,513],[2020,137,187,107,242,160],[2021,376,290,264,409,322],[2022,712,513,462,860,606],[2023,1002,531,491,949,690],[2024,897,603,469,965,682],[2025,925,556,447,1057,692]], x=rows.map(r=>r[0]), plot=document.querySelector('#plot')
+const traces=[['West',4,'#00776e'],['Northeast',1,'#7986a6'],['U.S. avg.',5,'#273843'],['Midwest',2,'#908579'],['South',3,'#c45121']].map(([name,k,color],i)=>({
+name,x,y:rows.map(r=>r[k]),mode:'lines+markers',marker:{size:x.map((_,j)=>j===15?8:0),color},line:{color,width:i%4===0?3.5:2,dash:i===2?'dash':'solid'},hovertemplate:name+'  $%{y:,.0f}<extra></extra>'}))
+function draw(){
+const small=plot.clientWidth<560
+const labels=traces.map(t=>({x:2025,y:t.y[15],xanchor:'left',xshift:6,showarrow:false,font:{color:t.line.color,size:small?11:14},text:'<b>'+t.name+'  $'+t.y[15].toLocaleString('en-US')+'</b>'}))
+Plotly.react(plot,traces,{margin:{l:small?40:55,r:small?106:144,t:24,b:40},showlegend:false,hovermode:'x unified',font:{family:'Arial',size:small?10:12,color:'#516271'},
+xaxis:{range:[2009.8,2025.15],tickvals:small?[2010,2015,2020,2025]:[2010,2012,2014,2016,2018,2020,2022,2025],showgrid:false,fixedrange:true},
+yaxis:{range:[0,1150],dtick:200,tickprefix:'$',tickformat:',d',gridcolor:'#e5e9ea',zerolinecolor:'#bcc6ca',fixedrange:true},
+annotations:labels}, {displayModeBar:false,scrollZoom:false})
+}
+draw();addEventListener('resize',draw)
+new ResizeObserver(()=>parent.postMessage({type:'airfare-height',height:document.querySelector('main').offsetHeight},'*')).observe(document.querySelector('main'))
+</script>
